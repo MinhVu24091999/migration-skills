@@ -73,3 +73,5 @@ export default function UserCard({ user }) {
   )
 }
 ```
+
+See also: `gotchas-window-undefined.md` for handling browser APIs in SSR.

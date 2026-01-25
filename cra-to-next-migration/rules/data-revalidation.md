@@ -80,3 +80,23 @@ export default async function Posts() {
   // ...
 }
 ```
+
+**Revalidation timeline (stale-while-revalidate):**
+
+1. Build: Page rendered, cached
+2. Request at 0s: Serve cached page
+3. Request at 30s: Serve cached page (< 60s)
+4. Request at 61s: Serve cached page, trigger background revalidation
+5. Request at 62s: Serve NEW cached page (if revalidation succeeded)
+
+**Key insight:** Revalidation is "stale-while-revalidate" - the NEXT request gets fresh data, not the current one.
+
+**Testing revalidation:**
+
+```bash
+# Build and start production server
+npm run build && npm start
+
+# Revalidation doesn't work in development!
+# Always test with production build
+```

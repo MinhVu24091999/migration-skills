@@ -92,3 +92,23 @@ images: {
 ```
 
 Use `remotePatterns` for more control and security.
+
+**Fallback - Use unoptimized:**
+
+```tsx
+// Skip optimization for problematic images
+<Image
+  src="https://unknown-domain.com/image.jpg"
+  unoptimized
+  width={400}
+  height={300}
+  alt="Image"
+/>
+```
+
+**Or use regular img tag:**
+
+```tsx
+// eslint-disable-next-line @next/next/no-img-element
+<img src="https://any-domain.com/image.jpg" alt="Image" />
+```

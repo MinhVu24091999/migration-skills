@@ -83,3 +83,41 @@ function Component() {
 // GOOD: Use valid nesting
 <div><div>Content</div></div>
 ```
+
+**Solution: Client-only wrapper component:**
+
+```tsx
+'use client'
+
+import { useEffect, useState } from 'react'
+
+function ClientOnly({ children }) {
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) return null // Or a skeleton
+
+  return children
+}
+
+// Usage
+<ClientOnly>
+  <ComponentThatUsesLocalStorage />
+</ClientOnly>
+```
+
+**Solution: Dynamic import with ssr: false:**
+
+```tsx
+import dynamic from 'next/dynamic'
+
+const ClientOnlyComponent = dynamic(
+  () => import('./ClientOnlyComponent'),
+  { ssr: false }
+)
+```
+
+See also: `gotchas-window-undefined.md` for handling browser APIs in SSR.

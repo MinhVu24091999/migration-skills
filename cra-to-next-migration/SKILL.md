@@ -9,7 +9,7 @@ metadata:
 
 # CRA to Next.js Migration Guide
 
-Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 84 rules across 15 categories, prioritized by migration impact.
+Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 132 rules across 15 categories, prioritized by migration impact.
 
 ## When to Apply
 
@@ -39,19 +39,19 @@ Use the latest version in your package.json with a caret for minor/patch updates
 |----------|----------|--------|--------|-------|
 | 1 | Project Setup | CRITICAL | `setup-` | 6 |
 | 2 | Routing | CRITICAL | `routing-` | 15 |
-| 3 | Data Fetching | CRITICAL | `data-` | 13 |
+| 3 | Data Fetching | CRITICAL | `data-` | 10 |
 | 4 | Components | HIGH | `components-` | 9 |
 | 5 | Environment Variables | HIGH | `env-` | 6 |
-| 6 | Styling | HIGH | `styling-` | 10 |
-| 7 | Public Assets | MEDIUM | `assets-` | 6 |
+| 6 | Styling | HIGH | `styling-` | 9 |
+| 7 | Public Assets | MEDIUM | `assets-` | 5 |
 | 8 | Images | MEDIUM | `images-` | 8 |
 | 9 | Fonts | MEDIUM | `fonts-` | 6 |
 | 10 | SEO & Metadata | MEDIUM | `seo-` | 9 |
 | 11 | API Routes | MEDIUM | `api-` | 9 |
-| 12 | State Management | MEDIUM | `state-` | 9 |
+| 12 | State Management | MEDIUM | `state-` | 8 |
 | 13 | Testing | LOW | `testing-` | 9 |
-| 14 | Build & Deploy | LOW | `build-` | 8 |
-| 15 | Common Gotchas | HIGH | `gotchas-` | 18 |
+| 14 | Build & Deploy | LOW | `build-` | 7 |
+| 15 | Common Gotchas | HIGH | `gotchas-` | 16 |
 
 ## Quick Reference
 
@@ -94,9 +94,6 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `data-parallel-fetching` - Fetch data in parallel on server
 - `data-sequential-fetching` - Handle sequential data dependencies
 - `data-caching` - Configure fetch caching behavior
-- `data-loading-ui` - Create loading.tsx for loading states
-- `data-error-handling` - Create error.tsx for error boundaries
-- `data-not-found` - Handle notFound() properly
 
 ### 4. Components (HIGH)
 
@@ -130,7 +127,6 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `styling-emotion` - Configure Emotion for SSR
 - `styling-component-styles` - Import component styles properly
 - `styling-postcss` - Configure PostCSS
-- `styling-font-loading` - Use next/font instead of CSS imports
 
 ### 7. Public Assets (MEDIUM)
 
@@ -138,7 +134,6 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `assets-static-imports` - Use static imports for assets
 - `assets-absolute-urls` - Reference assets without public prefix
 - `assets-favicon` - Place favicon in app directory
-- `assets-robots-sitemap` - Generate robots.txt and sitemap
 - `assets-manifest` - Configure web app manifest
 
 ### 8. Images (MEDIUM)
@@ -194,7 +189,6 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `state-recoil` - Configure Recoil properly
 - `state-url-state` - Use URL for shareable state
 - `state-server-state` - Minimize client state with RSC
-- `state-hydration` - Handle hydration mismatches
 - `state-persistence` - Handle state persistence
 
 ### 13. Testing (LOW)
@@ -215,7 +209,6 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `build-output` - Understand build output
 - `build-standalone` - Configure standalone output
 - `build-static-export` - Configure static export
-- `build-env-vars` - Handle build-time env vars
 - `build-bundle-analysis` - Analyze bundle size
 - `build-vercel` - Deploy to Vercel
 - `build-docker` - Configure Docker deployment
@@ -227,11 +220,9 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `gotchas-use-effect-timing` - Understand useEffect in Next.js
 - `gotchas-router-ready` - Check router.isReady for query params
 - `gotchas-dynamic-imports` - Use next/dynamic properly
-- `gotchas-image-domains` - Configure image domains
 - `gotchas-api-routes-edge` - Edge vs Node.js runtime
 - `gotchas-middleware` - Middleware runs on edge
 - `gotchas-static-generation` - Static vs dynamic rendering
-- `gotchas-revalidate` - Understand revalidation
 - `gotchas-redirect` - Handle redirects properly
 - `gotchas-headers` - Set response headers
 - `gotchas-cookies` - Handle cookies in RSC

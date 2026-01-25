@@ -172,3 +172,5 @@ npm ls --depth=0
 ```
 
 Most popular libraries have React 19 compatibility in their latest versions. Prioritize updating these dependencies early in the migration process.
+
+See also: `gotchas-dynamic-imports.md` for code splitting with next/dynamic.

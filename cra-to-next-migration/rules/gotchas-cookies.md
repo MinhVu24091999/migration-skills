@@ -97,3 +97,5 @@ function ClientComponent() {
 ```
 
 **Important:** Server Components can only READ cookies. To SET cookies, use Route Handlers, Server Actions, or Middleware.
+
+See also: `api-headers-cookies.md` for accessing cookies in Route Handlers.

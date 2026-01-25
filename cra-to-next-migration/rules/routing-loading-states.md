@@ -81,3 +81,44 @@ export default function Dashboard() {
   )
 }
 ```
+
+**Nested loading states:**
+
+```
+app/
+├── loading.tsx           # Global loading
+├── products/
+│   ├── loading.tsx       # Products section loading
+│   └── page.tsx
+└── orders/
+    ├── loading.tsx       # Orders section loading
+    └── page.tsx
+```
+
+**Shared skeleton component:**
+
+```tsx
+// components/skeletons.tsx
+export function ProductSkeleton() {
+  return (
+    <div className="animate-pulse">
+      <div className="bg-gray-200 h-48 rounded" />
+      <div className="bg-gray-200 h-4 mt-2 rounded w-3/4" />
+      <div className="bg-gray-200 h-4 mt-1 rounded w-1/2" />
+    </div>
+  )
+}
+
+// app/products/loading.tsx
+import { ProductSkeleton } from '@/components/skeletons'
+
+export default function Loading() {
+  return (
+    <div className="grid grid-cols-4 gap-4">
+      {Array.from({ length: 8 }).map((_, i) => (
+        <ProductSkeleton key={i} />
+      ))}
+    </div>
+  )
+}
+```

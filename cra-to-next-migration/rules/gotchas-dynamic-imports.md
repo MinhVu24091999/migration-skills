@@ -81,3 +81,5 @@ function App() {
 ```
 
 **Don't overuse:** Only use dynamic imports for large components that aren't needed immediately.
+
+See also: `components-third-party.md` for wrapping third-party client components.

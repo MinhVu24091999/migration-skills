@@ -70,3 +70,30 @@ module.exports = {
 ```
 
 **Best practice:** Use server-side env vars for sensitive/dynamic values, `NEXT_PUBLIC_` only for truly static public values.
+
+**Using .env files:**
+
+```bash
+# .env.production
+NEXT_PUBLIC_API_URL=https://api.com
+
+# .env.staging (custom)
+NEXT_PUBLIC_API_URL=https://staging-api.com
+
+# Build with custom env
+npx dotenv -e .env.staging -- next build
+```
+
+**CI/CD configuration:**
+
+```yaml
+# GitHub Actions example
+jobs:
+  build:
+    steps:
+      - name: Build
+        env:
+          NEXT_PUBLIC_API_URL: ${{ vars.API_URL }}
+          NEXT_PUBLIC_GA_ID: ${{ vars.GA_ID }}
+        run: npm run build
+```

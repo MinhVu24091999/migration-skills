@@ -85,3 +85,5 @@ export async function GET() {
   })
 }
 ```
+
+See also: `gotchas-cookies.md` for cookies in Server Components, `gotchas-headers.md` for setting response headers.

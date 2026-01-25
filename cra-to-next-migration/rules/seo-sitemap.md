@@ -92,3 +92,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 // app/sitemap/[id]/route.ts
 // For large sites, generate multiple sitemaps
 ```
+
+**Static sitemap files:**
+
+You can also use a static `public/sitemap.xml` file like in CRA, but dynamic generation is recommended for maintainability.
+
+```
+public/
+└── sitemap.xml    # Static file (works like CRA)
+```
+
+See also: `seo-robots.md` for robots.txt configuration.

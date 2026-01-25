@@ -86,3 +86,5 @@ const ClientOnlyComponent = dynamic(
 - `location`
 - `history`
 - `matchMedia`
+
+See also: `components-use-client.md`, `gotchas-dynamic-imports.md`

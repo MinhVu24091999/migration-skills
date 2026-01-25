@@ -76,3 +76,27 @@ app/
 ```
 
 Each route segment can have its own `not-found.tsx` with context-appropriate messaging.
+
+**With API response check:**
+
+```tsx
+// app/posts/[slug]/page.tsx
+import { notFound } from 'next/navigation'
+
+export default async function Post({ params }) {
+  const res = await fetch(`https://api.example.com/posts/${params.slug}`)
+
+  if (res.status === 404) {
+    notFound()
+  }
+
+  if (!res.ok) {
+    throw new Error('Failed to fetch post') // Goes to error.tsx
+  }
+
+  const post = await res.json()
+  return <Article post={post} />
+}
+```
+
+**Key difference:** `notFound()` triggers the 404 UI while errors trigger `error.tsx`. Use the appropriate one for the situation.

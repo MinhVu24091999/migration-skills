@@ -96,3 +96,38 @@ export default function GlobalError({ error, reset }) {
   )
 }
 ```
+
+**Error boundaries scope:**
+
+```
+app/
+├── error.tsx             # Catches errors from all routes
+├── products/
+│   ├── error.tsx         # Catches only products errors
+│   └── page.tsx
+└── orders/
+    └── page.tsx          # Falls back to root error.tsx
+```
+
+**Logging errors:**
+
+```tsx
+// app/products/error.tsx
+'use client'
+
+import { useEffect } from 'react'
+
+export default function Error({ error, reset }) {
+  useEffect(() => {
+    // Log to error reporting service
+    console.error(error)
+  }, [error])
+
+  return (
+    <div>
+      <h2>Something went wrong</h2>
+      <button onClick={reset}>Try again</button>
+    </div>
+  )
+}
+```
