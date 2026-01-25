@@ -9,11 +9,12 @@ metadata:
 
 # CRA to Next.js Migration Guide
 
-Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 133 rules across 15 categories, prioritized by migration impact.
+Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 133 rules across 15 categories, prioritized by migration impact. After a successful migration the application should work the same as it did before the migration.
 
 ## When to Apply
 
 Reference these guidelines when:
+
 - Migrating an existing CRA application to Next.js
 - Converting React Router routes to file-based routing
 - Adopting Server Components in a client-heavy app
@@ -35,23 +36,23 @@ Use the latest version in your package.json with a caret for minor/patch updates
 
 ## Rule Categories by Priority
 
-| Priority | Category | Impact | Prefix | Rules |
-|----------|----------|--------|--------|-------|
-| 1 | Project Setup | CRITICAL | `setup-` | 6 |
-| 2 | Routing | CRITICAL | `routing-` | 15 |
-| 3 | Data Fetching | CRITICAL | `data-` | 10 |
-| 4 | Components | HIGH | `components-` | 9 |
-| 5 | Environment Variables | HIGH | `env-` | 6 |
-| 6 | Styling | HIGH | `styling-` | 9 |
-| 7 | Public Assets | MEDIUM | `assets-` | 5 |
-| 8 | Images | MEDIUM | `images-` | 8 |
-| 9 | Fonts | MEDIUM | `fonts-` | 6 |
-| 10 | SEO & Metadata | MEDIUM | `seo-` | 9 |
-| 11 | API Routes | MEDIUM | `api-` | 9 |
-| 12 | State Management | MEDIUM | `state-` | 8 |
-| 13 | Testing | LOW | `testing-` | 9 |
-| 14 | Build & Deploy | LOW | `build-` | 7 |
-| 15 | Common Gotchas | HIGH | `gotchas-` | 17 |
+| Priority | Category              | Impact   | Prefix        | Rules |
+| -------- | --------------------- | -------- | ------------- | ----- |
+| 1        | Project Setup         | CRITICAL | `setup-`      | 6     |
+| 2        | Routing               | CRITICAL | `routing-`    | 15    |
+| 3        | Data Fetching         | CRITICAL | `data-`       | 10    |
+| 4        | Components            | HIGH     | `components-` | 9     |
+| 5        | Environment Variables | HIGH     | `env-`        | 6     |
+| 6        | Styling               | HIGH     | `styling-`    | 9     |
+| 7        | Public Assets         | MEDIUM   | `assets-`     | 5     |
+| 8        | Images                | MEDIUM   | `images-`     | 8     |
+| 9        | Fonts                 | MEDIUM   | `fonts-`      | 6     |
+| 10       | SEO & Metadata        | MEDIUM   | `seo-`        | 9     |
+| 11       | API Routes            | MEDIUM   | `api-`        | 9     |
+| 12       | State Management      | MEDIUM   | `state-`      | 8     |
+| 13       | Testing               | LOW      | `testing-`    | 9     |
+| 14       | Build & Deploy        | LOW      | `build-`      | 7     |
+| 15       | Common Gotchas        | HIGH     | `gotchas-`    | 17    |
 
 ## Quick Reference
 
@@ -109,7 +110,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 
 ### 5. Environment Variables (HIGH)
 
-- `env-prefix-change` - Change REACT_APP_ to NEXT_PUBLIC_
+- `env-prefix-change` - Change REACT*APP* to NEXT*PUBLIC*
 - `env-server-only` - Use non-prefixed vars for server-only
 - `env-runtime-config` - Use runtime configuration when needed
 - `env-local-files` - Understand .env file loading order
@@ -253,12 +254,12 @@ grep -roh "REACT_APP_[A-Z_]*" --include="*.ts" --include="*.tsx" --include="*.js
 
 **Scan Results to Rule Mapping:**
 
-| Scan Result | Rules to Read |
-|-------------|---------------|
+| Scan Result                     | Rules to Read                                          |
+| ------------------------------- | ------------------------------------------------------ |
 | socket.io or ws in package.json | `gotchas-websocket-optional-deps`, `setup-next-config` |
-| `:export` in SCSS files | `gotchas-turbopack` |
-| `ReactComponent` SVG imports | `assets-static-imports` |
-| `REACT_APP_` variables found | `env-prefix-change` |
+| `:export` in SCSS files         | `gotchas-turbopack`                                    |
+| `ReactComponent` SVG imports    | `assets-static-imports`                                |
+| `REACT_APP_` variables found    | `env-prefix-change`                                    |
 
 ## How to Use
 
@@ -271,6 +272,7 @@ rules/data-useeffect-to-rsc.md
 ```
 
 Each rule file contains:
+
 - Brief explanation of the migration step
 - CRA "before" code example
 - Next.js "after" code example
