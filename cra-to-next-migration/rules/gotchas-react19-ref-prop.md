@@ -17,6 +17,28 @@ Accessing element.ref was removed in React 19. ref is now a regular prop.
 It will be removed from the JSX Element type in a future release.
 ```
 
+**Example: Radix UI Popover triggering this error**
+
+```tsx
+// ColorPicker.tsx - This Radix UI component triggers the warning
+import * as Popover from '@radix-ui/react-popover'
+
+function ColorPickerTrigger() {
+  return (
+    <Popover.Root>
+      <Popover.Trigger type="button" className="color-picker__button">
+        Select Color
+      </Popover.Trigger>
+      <Popover.Content>
+        {/* color picker content */}
+      </Popover.Content>
+    </Popover.Root>
+  )
+}
+```
+
+The error points to `Popover.Trigger` because older versions of Radix UI internally access `element.ref` using the deprecated React API. This is not a problem with your code - it's the library's internal implementation.
+
 **Why this happens:**
 
 1. Third-party libraries (like Radix UI, React Hook Form) access `element.ref` directly using the old API
@@ -28,8 +50,8 @@ It will be removed from the JSX Element type in a future release.
 Many libraries have released React 19 compatible versions. Update to the latest versions:
 
 ```bash
-# Update Radix UI primitives
-npm update @radix-ui/react-dialog @radix-ui/react-popover @radix-ui/react-tooltip
+# Update Radix UI primitives (common ones that use refs internally)
+npm update @radix-ui/react-popover @radix-ui/react-select @radix-ui/react-dropdown-menu @radix-ui/react-dialog @radix-ui/react-tooltip
 
 # Update React Hook Form
 npm update react-hook-form
@@ -159,3 +181,5 @@ grep -r "\.displayName\s*=" --include="*.tsx" --include="*.ts"
 **Note on backwards compatibility:**
 
 `forwardRef` still works in React 19 but is no longer necessary. You can migrate incrementally - the old pattern won't break, it's just more verbose than needed.
+
+See also: `components-third-party.md` for wrapping third-party client components in Next.js.

@@ -86,12 +86,19 @@ Always check the library's documentation for Next.js App Router compatibility.
 
 Next.js 16+ uses React 19, which changes how refs are forwarded to components. Many third-party libraries may show warnings or errors until they're updated.
 
-**Common warning:**
+**Common warnings:**
 
 ```
 Warning: Function components cannot be given refs. Attempts to access
 this ref will fail. Did you mean to use React.forwardRef()?
 ```
+
+```
+Accessing element.ref was removed in React 19. ref is now a regular prop.
+It will be removed from the JSX Element type in a future release.
+```
+
+The second error occurs when library code internally accesses `element.ref` using React's deprecated API. This is common with Radix UI components like `Popover.Trigger`, `Select.Trigger`, etc. See `gotchas-react19-ref-prop.md` for detailed solutions.
 
 **Affected libraries (check for updates):**
 
