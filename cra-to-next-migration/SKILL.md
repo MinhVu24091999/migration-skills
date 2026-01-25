@@ -23,15 +23,15 @@ Reference these guidelines when:
 
 ## Version Policy
 
-**Always use the latest stable version of Next.js.** Example version numbers in these rules are illustrative only.
+**Use Next.js 16.x or later. Do NOT use Next.js 14.x or 15.x.**
 
-Before starting migration, determine the current latest version:
+Before starting migration, check the current latest version:
 
 ```bash
 npm info next version
 ```
 
-Use this version (with caret for minor/patch updates) in your package.json, e.g., `"next": "^16.0.0"` if the latest is 16.0.0.
+Use the latest version in your package.json with a caret for minor/patch updates. The minimum supported version for this migration guide is `^16.0.0`.
 
 ## Rule Categories by Priority
 

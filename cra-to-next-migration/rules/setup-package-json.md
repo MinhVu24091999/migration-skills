@@ -30,14 +30,14 @@ CRA includes react-scripts which bundles all tooling. Next.js requires explicit 
 
 **Next.js package.json (after):**
 
-> **Important:** Always use the latest stable version of Next.js. Run `npm info next version` to determine the current version, then replace `<LATEST>` with that version number (e.g., `^16.0.0`).
+> **Important:** Use Next.js 16.x or later. Do NOT use Next.js 14.x or 15.x. Run `npm info next version` to check for the latest version.
 
 ```json
 {
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "next": "^<LATEST>"
+    "next": "^16.0.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",

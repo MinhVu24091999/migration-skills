@@ -67,9 +67,9 @@ export default async function BlogPost({
 }
 ```
 
-**Legacy pattern (Next.js 14 and earlier):**
+**Legacy pattern (Next.js 14 and earlier) - Do NOT use:**
 
-In older versions of Next.js, params were synchronous:
+In older versions of Next.js, params were synchronous. This pattern is outdated and should not be used in new migrations:
 
 ```tsx
 // app/users/[userId]/page.tsx
