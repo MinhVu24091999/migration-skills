@@ -110,3 +110,32 @@ next dev --turbo
 ```
 
 If you see errors related to webpack features, add `--webpack` to your dev script as a temporary workaround while migrating the incompatible patterns.
+
+**Problem: Empty turbopack config required when using webpack config**
+
+In Next.js 16+, if you have a `webpack` property in your config, you must also include a `turbopack` property (even if empty). Otherwise, you'll see this error:
+
+```
+Error: The webpack config is being used without specifying a turbopack config.
+Please add a turbopack config to your next.config.js file.
+```
+
+**Solution: Add empty turbopack config**
+
+```js
+// next.config.js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  webpack: (config) => {
+    // Your webpack customizations
+    return config
+  },
+
+  // Required placeholder when using webpack config in Next.js 16+
+  turbopack: {},
+}
+
+module.exports = nextConfig
+```
+
+This tells Next.js you're aware that Turbopack exists and your webpack config is intentional. The empty object serves as an acknowledgment that you'll handle Turbopack compatibility separately (or use `--webpack` flag for development).

@@ -56,3 +56,42 @@ find . -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" \) \
 | Other vars | Other vars | No (server only) |
 
 **Important:** Only variables starting with `NEXT_PUBLIC_` are exposed to the browser. All other variables are server-only for security.
+
+**Discovery Strategy:**
+
+Before migrating, find all environment variable references to ensure none are missed:
+
+```bash
+# Find all REACT_APP_ references in source files
+grep -r "REACT_APP_" --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" src/
+
+# Find all REACT_APP_ references in env files
+grep "REACT_APP_" .env* 2>/dev/null
+
+# List unique environment variables used
+grep -roh "REACT_APP_[A-Z_]*" --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" src/ | sort -u
+```
+
+**Verification Checklist:**
+
+After migration, verify all references are updated:
+
+```bash
+# Should return no results if migration is complete
+grep -r "REACT_APP_" --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" .
+
+# Verify new variables are set
+grep "NEXT_PUBLIC_" .env* 2>/dev/null
+```
+
+**Commonly Missed Locations:**
+
+Don't forget to update environment variables in:
+
+- `.env.example` or `.env.template` files
+- CI/CD configuration (GitHub Actions, CircleCI, etc.)
+- Docker files and docker-compose.yml
+- Deployment platform settings (Vercel, Netlify, AWS)
+- Documentation and README files
+- Shell scripts that set environment variables
+- Test configuration files (jest.config.js, cypress.config.js)

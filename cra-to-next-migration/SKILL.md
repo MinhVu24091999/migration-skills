@@ -9,7 +9,7 @@ metadata:
 
 # CRA to Next.js Migration Guide
 
-Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 132 rules across 15 categories, prioritized by migration impact.
+Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 133 rules across 15 categories, prioritized by migration impact.
 
 ## When to Apply
 
@@ -51,7 +51,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 | 12 | State Management | MEDIUM | `state-` | 8 |
 | 13 | Testing | LOW | `testing-` | 9 |
 | 14 | Build & Deploy | LOW | `build-` | 7 |
-| 15 | Common Gotchas | HIGH | `gotchas-` | 16 |
+| 15 | Common Gotchas | HIGH | `gotchas-` | 17 |
 
 ## Quick Reference
 
@@ -231,6 +231,34 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `gotchas-nullish-coalescing` - Fix nullish coalescing runtime errors
 - `gotchas-react19-class-components` - Fix React 19 class component this binding
 - `gotchas-react19-ref-prop` - Handle React 19 ref prop changes
+- `gotchas-websocket-optional-deps` - Handle WebSocket native dependency bundling
+
+## Pre-Migration Checklist
+
+Before starting migration, scan the codebase for patterns that need special handling:
+
+```bash
+# Check for WebSocket libraries (needs webpack fallback config)
+grep -E "(socket\.io|\"ws\")" package.json
+
+# Check for SCSS :export syntax (may need --webpack flag)
+grep -r ":export" --include="*.scss" src/
+
+# Check for SVG ReactComponent imports (needs SVGR config)
+grep -r "ReactComponent" --include="*.ts" --include="*.tsx" src/
+
+# List all REACT_APP_ environment variables
+grep -roh "REACT_APP_[A-Z_]*" --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" src/ | sort -u
+```
+
+**Scan Results to Rule Mapping:**
+
+| Scan Result | Rules to Read |
+|-------------|---------------|
+| socket.io or ws in package.json | `gotchas-websocket-optional-deps`, `setup-next-config` |
+| `:export` in SCSS files | `gotchas-turbopack` |
+| `ReactComponent` SVG imports | `assets-static-imports` |
+| `REACT_APP_` variables found | `env-prefix-change` |
 
 ## How to Use
 

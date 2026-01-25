@@ -74,3 +74,54 @@ export default nextConfig
 ```
 
 Path aliases are configured in `tsconfig.json` instead of webpack config.
+
+**Comprehensive CRA Migration Template:**
+
+For CRA migrations, use this complete template that handles common compatibility issues:
+
+```js
+// next.config.js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Enable React Strict Mode (CRA default behavior)
+  reactStrictMode: true,
+
+  // Webpack customizations for CRA compatibility
+  webpack: (config) => {
+    // Handle WebSocket optional native dependencies (socket.io, ws)
+    // See: gotchas-websocket-optional-deps
+    config.resolve.fallback = {
+      ...config.resolve.fallback,
+      bufferutil: false,
+      'utf-8-validate': false,
+    }
+
+    return config
+  },
+
+  // Required placeholder when using webpack config in Next.js 16+
+  // See: gotchas-turbopack
+  turbopack: {},
+
+  // Configure remote image domains (add your domains)
+  // See: images-remote-patterns
+  images: {
+    remotePatterns: [
+      // Example:
+      // {
+      //   protocol: 'https',
+      //   hostname: 'example.com',
+      // },
+    ],
+  },
+}
+
+module.exports = nextConfig
+```
+
+**When to extend this template:**
+
+- **SVG imports**: Add SVGR loader if using `import { ReactComponent } from './icon.svg'` - see `assets-static-imports`
+- **SCSS :export**: May need `--webpack` flag for dev - see `gotchas-turbopack`
+- **Remote images**: Add domains to `images.remotePatterns` - see `images-remote-patterns`
+- **Redirects**: Add `redirects()` function for route redirects - see `routing-link-component`
