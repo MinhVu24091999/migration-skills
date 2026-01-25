@@ -9,7 +9,7 @@ metadata:
 
 # CRA to Next.js Migration Guide
 
-Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 79 rules across 15 categories, prioritized by migration impact.
+Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 83 rules across 15 categories, prioritized by migration impact.
 
 ## When to Apply
 
@@ -51,7 +51,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 | 12 | State Management | MEDIUM | `state-` | 9 |
 | 13 | Testing | LOW | `testing-` | 9 |
 | 14 | Build & Deploy | LOW | `build-` | 8 |
-| 15 | Common Gotchas | HIGH | `gotchas-` | 13 |
+| 15 | Common Gotchas | HIGH | `gotchas-` | 17 |
 
 ## Quick Reference
 
@@ -235,6 +235,10 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `gotchas-redirect` - Handle redirects properly
 - `gotchas-headers` - Set response headers
 - `gotchas-cookies` - Handle cookies in RSC
+- `gotchas-turbopack` - Handle Turbopack compatibility issues
+- `gotchas-empty-modules` - Fix empty module exports for isolatedModules
+- `gotchas-nullish-coalescing` - Fix nullish coalescing runtime errors
+- `gotchas-react19-class-components` - Fix React 19 class component this binding
 
 ## How to Use
 

@@ -73,3 +73,51 @@ CRA's TypeScript setup differs from Next.js. Next.js will auto-generate a compat
 - Add `next` plugin for enhanced type checking
 - Path aliases use `@/*` pointing to root, not `src/`
 - Include `next-env.d.ts` for Next.js types
+
+## TypeScript Version Compatibility
+
+The `moduleResolution: "bundler"` option requires TypeScript 5.0 or later.
+
+**Check your TypeScript version:**
+
+```bash
+npx tsc --version
+```
+
+**For TypeScript 5.0+ (recommended):**
+
+```json
+{
+  "compilerOptions": {
+    "moduleResolution": "bundler"
+  }
+}
+```
+
+**For TypeScript 4.x projects (fallback):**
+
+If you cannot upgrade TypeScript immediately, use `"node"` instead:
+
+```json
+{
+  "compilerOptions": {
+    "moduleResolution": "node"
+  }
+}
+```
+
+Note: `"node"` resolution works but may have subtle differences in how modules are resolved. Plan to upgrade to TypeScript 5.0+ for full compatibility.
+
+**Explicit types array:**
+
+If you encounter type resolution issues, explicitly declare the types to include:
+
+```json
+{
+  "compilerOptions": {
+    "types": ["node", "react", "react-dom", "jest"]
+  }
+}
+```
+
+This ensures TypeScript finds type definitions correctly, especially in monorepos or projects with complex dependency structures.
