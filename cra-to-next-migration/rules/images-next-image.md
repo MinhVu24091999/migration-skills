@@ -74,7 +74,26 @@ export function Product() {
 }
 ```
 
-**When to keep using `<img>`:**
-- SVG icons (use inline SVG instead)
-- Tiny images (< 1KB)
-- Images from sources you can't configure
+**When to keep using `<img>` instead of next/image:**
+
+1. **SVG images with CSS-based sizing** - SVGs are already optimized vector graphics and don't benefit from next/image optimization. More importantly, next/image's required width/height props create a fixed container that overrides CSS sizing rules like `height: 40vmin`.
+
+```tsx
+// CRA logo with CSS sizing - KEEP as <img>
+// BAD: next/image width/height will override CSS
+<Image src="/logo.svg" alt="Logo" width={300} height={300} className="App-logo" />
+
+// GOOD: Regular <img> respects CSS sizing exactly
+<img src="/logo.svg" alt="Logo" className="App-logo" />
+```
+
+```css
+.App-logo {
+  height: 40vmin;  /* This works with <img>, but NOT with next/image */
+  pointer-events: none;
+}
+```
+
+2. **SVG icons** - Use inline SVG or a regular `<img>` tag
+3. **Tiny images (< 1KB)** - Optimization overhead isn't worth it
+4. **Images requiring viewport-relative CSS sizing** - When you need `vmin`, `vmax`, `vh`, `vw` units to control image size

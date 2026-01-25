@@ -71,3 +71,17 @@ import photo from './photo.jpg'
 .aspect-video { aspect-ratio: 16 / 9; }
 .object-cover { object-fit: cover; }
 ```
+
+**Warning: width/height props override CSS sizing**
+
+The `width` and `height` props on next/image create a fixed container that can override CSS sizing rules. This is a common issue when migrating CRA apps that use viewport-relative CSS units.
+
+```tsx
+// PROBLEM: CSS height: 40vmin is overridden by width={300} height={300}
+<Image src="/logo.svg" width={300} height={300} className="logo" />
+
+// SOLUTION: For SVGs or images needing CSS-based sizing, use regular <img>
+<img src="/logo.svg" className="logo" alt="Logo" />
+```
+
+If you need CSS to control the image size (especially with `vmin`, `vmax`, `vh`, `vw` units), use a regular `<img>` tag instead of next/image. See `images-next-image.md` for details.
