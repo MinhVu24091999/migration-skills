@@ -21,6 +21,18 @@ Reference these guidelines when:
 - Updating environment variables for Next.js
 - Optimizing images and fonts with Next.js built-ins
 
+## Version Policy
+
+**Always use the latest stable version of Next.js.** Example version numbers in these rules are illustrative only.
+
+Before starting migration, determine the current latest version:
+
+```bash
+npm info next version
+```
+
+Use this version (with caret for minor/patch updates) in your package.json, e.g., `"next": "^16.0.0"` if the latest is 16.0.0.
+
 ## Rule Categories by Priority
 
 | Priority | Category | Impact | Prefix | Rules |

@@ -29,27 +29,7 @@ export default function UserProfile() {
 
 **Next.js App Router (after):**
 
-```tsx
-// app/users/[userId]/page.tsx
-export default function UserProfile({
-  params,
-}: {
-  params: { userId: string }
-}) {
-  return <h1>User: {params.userId}</h1>
-}
-
-// app/posts/[postId]/page.tsx
-export default function Post({
-  params,
-}: {
-  params: { postId: string }
-}) {
-  return <h1>Post: {params.postId}</h1>
-}
-```
-
-**With async params (Next.js 15+):**
+Current versions of Next.js use async params by default. The params prop is a Promise that must be awaited.
 
 ```tsx
 // app/users/[userId]/page.tsx
@@ -61,17 +41,43 @@ export default async function UserProfile({
   const { userId } = await params
   return <h1>User: {userId}</h1>
 }
+
+// app/posts/[postId]/page.tsx
+export default async function Post({
+  params,
+}: {
+  params: Promise<{ postId: string }>
+}) {
+  const { postId } = await params
+  return <h1>Post: {postId}</h1>
+}
 ```
 
 **Multiple dynamic segments:**
 
 ```tsx
 // app/blog/[category]/[slug]/page.tsx
-export default function BlogPost({
+export default async function BlogPost({
   params,
 }: {
-  params: { category: string; slug: string }
+  params: Promise<{ category: string; slug: string }>
 }) {
-  return <h1>{params.category}: {params.slug}</h1>
+  const { category, slug } = await params
+  return <h1>{category}: {slug}</h1>
+}
+```
+
+**Legacy pattern (Next.js 14 and earlier):**
+
+In older versions of Next.js, params were synchronous:
+
+```tsx
+// app/users/[userId]/page.tsx
+export default function UserProfile({
+  params,
+}: {
+  params: { userId: string }
+}) {
+  return <h1>User: {params.userId}</h1>
 }
 ```
