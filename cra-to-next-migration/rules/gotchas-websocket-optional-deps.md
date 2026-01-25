@@ -24,12 +24,14 @@ These are optional native modules that provide performance optimizations for Web
 // next.config.js
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  webpack: (config) => {
-    // Handle optional WebSocket native dependencies
-    config.resolve.fallback = {
-      ...config.resolve.fallback,
-      bufferutil: false,
-      'utf-8-validate': false,
+  webpack: (config, { isServer }) => {
+    // Handle optional WebSocket native dependencies (client-side only)
+    if (!isServer) {
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        bufferutil: false,
+        'utf-8-validate': false,
+      }
     }
     return config
   },
@@ -40,6 +42,8 @@ const nextConfig = {
 
 module.exports = nextConfig
 ```
+
+The `isServer` check ensures the fallback is only applied to client-side bundles where it's needed. Server-side builds can use the native modules if available.
 
 **Why this works:**
 

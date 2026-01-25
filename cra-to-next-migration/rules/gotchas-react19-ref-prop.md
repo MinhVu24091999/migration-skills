@@ -60,6 +60,23 @@ npm update react-hook-form
 npm update
 ```
 
+**Radix UI React 19 compatible versions:**
+
+Versions 1.1.x+ of most Radix UI primitives are React 19 compatible. Example upgrades:
+
+```json
+{
+  "@radix-ui/react-popover": "1.0.3" -> "1.1.15",
+  "@radix-ui/react-tabs": "1.0.2" -> "1.1.13",
+  "@radix-ui/react-dialog": "^1.1.0",
+  "@radix-ui/react-select": "^2.1.0",
+  "@radix-ui/react-dropdown-menu": "^2.1.0",
+  "@radix-ui/react-tooltip": "^1.1.0",
+  "@radix-ui/react-checkbox": "^1.1.0",
+  "@radix-ui/react-radio-group": "^1.2.0"
+}
+```
+
 Check the library's changelog for React 19 compatibility notes.
 
 **Solution 2: Migrate forwardRef to ref prop (for your own components)**
