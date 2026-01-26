@@ -85,3 +85,81 @@ export default function manifest(): MetadataRoute.Manifest {
 ```
 
 This generates `/manifest.webmanifest` automatically with proper headers.
+
+## Full PWA Setup with next-pwa
+
+For complete PWA functionality including service workers, offline support, and caching, use the `next-pwa` package.
+
+**Installation:**
+
+```bash
+npm install next-pwa
+```
+
+**Configuration:**
+
+```js
+// next.config.js
+const withPWA = require('next-pwa')({
+  dest: 'public',
+  disable: process.env.NODE_ENV === 'development',
+  register: true,
+  skipWaiting: true,
+})
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Your other config options
+}
+
+module.exports = withPWA(nextConfig)
+```
+
+**TypeScript configuration:**
+
+```ts
+// next.config.ts
+import type { NextConfig } from 'next'
+import withPWAInit from 'next-pwa'
+
+const withPWA = withPWAInit({
+  dest: 'public',
+  disable: process.env.NODE_ENV === 'development',
+  register: true,
+  skipWaiting: true,
+})
+
+const nextConfig: NextConfig = {
+  // Your other config options
+}
+
+export default withPWA(nextConfig)
+```
+
+**Required manifest and icons:**
+
+Ensure you have the manifest (via `app/manifest.ts` or `public/manifest.json`) and PWA icons in the `public/` directory:
+
+```
+public/
+├── icon-192.png
+├── icon-512.png
+└── manifest.json (optional if using app/manifest.ts)
+```
+
+**CRA with vite-plugin-pwa migration:**
+
+If migrating from CRA with `vite-plugin-pwa` or `workbox`:
+
+| vite-plugin-pwa | next-pwa |
+|-----------------|----------|
+| `registerType: 'autoUpdate'` | `skipWaiting: true` |
+| `devOptions.enabled` | `disable: process.env.NODE_ENV === 'development'` |
+| Custom service worker in `src/` | Custom service worker via `sw` option |
+
+**Verification:**
+
+After building for production, verify PWA installation:
+- Build: `npm run build && npm start`
+- Open in Chrome, check DevTools > Application > Service Workers
+- Test install prompt appears in browser

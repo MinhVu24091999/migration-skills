@@ -139,3 +139,51 @@ module.exports = nextConfig
 ```
 
 This tells Next.js you're aware that Turbopack exists and your webpack config is intentional. The empty object serves as an acknowledgment that you'll handle Turbopack compatibility separately (or use `--webpack` flag for development).
+
+**Problem: Dynamic require() patterns**
+
+Some libraries use dynamic `require()` patterns that Turbopack cannot statically analyze:
+
+```js
+// Libraries like woff2, sharp, or native bindings often do this
+const binding = require('./build/' + process.platform + '/binding.node')
+```
+
+**Error you might see:**
+
+```
+Error: Cannot find module './build/darwin/binding.node'
+Module not found: Can't resolve 'woff2'
+```
+
+**Solution: Use webpack mode**
+
+For projects with complex native dependencies or dynamic requires:
+
+```json
+{
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build"
+  }
+}
+```
+
+**Libraries that commonly need webpack mode:**
+
+- `woff2` / `woff2-bindings` (font compression)
+- `sharp` (image processing, though often works)
+- Native Node.js addons with dynamic loading
+- Libraries using `require.context()` or dynamic `require()`
+
+**Check if you need webpack mode:**
+
+```bash
+# Run dev and watch for module resolution errors
+npm run dev
+
+# If you see "Module not found" for native bindings,
+# add --webpack to your dev script
+```
+
+**Note:** Production builds always use webpack, so this only affects the development experience. Once Turbopack matures, more of these patterns will be supported.

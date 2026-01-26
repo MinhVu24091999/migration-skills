@@ -95,3 +95,55 @@ module.exports = {
 ```
 
 **Note:** You cannot set headers from Server Components directly. Use Route Handlers or Middleware for dynamic headers.
+
+**5. COOP/COEP headers for SharedArrayBuffer:**
+
+Apps using SharedArrayBuffer, certain WebAssembly features, or high-resolution timers need Cross-Origin isolation headers:
+
+```js
+// next.config.js
+module.exports = {
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'Cross-Origin-Opener-Policy',
+            value: 'same-origin',
+          },
+          {
+            key: 'Cross-Origin-Embedder-Policy',
+            value: 'require-corp',
+          },
+        ],
+      },
+    ]
+  },
+}
+```
+
+**When you need COOP/COEP:**
+
+- Using `SharedArrayBuffer` for multi-threaded operations
+- Using high-resolution `performance.now()` timers
+- Certain WebAssembly applications
+- Web Workers sharing memory with main thread
+
+**Warning:** These headers restrict loading cross-origin resources. Resources must either:
+- Be same-origin
+- Include `Cross-Origin-Resource-Policy: cross-origin` header
+- Be loaded with `crossorigin` attribute
+
+**Conditional headers for specific routes:**
+
+```js
+// Only apply to routes that need SharedArrayBuffer
+{
+  source: '/editor/:path*',
+  headers: [
+    { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+    { key: 'Cross-Origin-Embedder-Policy', value: 'require-corp' },
+  ],
+}
+```

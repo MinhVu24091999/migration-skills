@@ -9,7 +9,7 @@ metadata:
 
 # CRA to Next.js Migration Guide
 
-Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 133 rules across 15 categories, prioritized by migration impact. After a successful migration the application should work the same as it did before the migration.
+Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 136 rules across 16 categories, prioritized by migration impact. After a successful migration the application should work the same as it did before the migration.
 
 ## When to Apply
 
@@ -36,23 +36,24 @@ Use the latest version in your package.json with a caret for minor/patch updates
 
 ## Rule Categories by Priority
 
-| Priority | Category              | Impact   | Prefix        | Rules |
-| -------- | --------------------- | -------- | ------------- | ----- |
-| 1        | Project Setup         | CRITICAL | `setup-`      | 6     |
-| 2        | Routing               | CRITICAL | `routing-`    | 15    |
-| 3        | Data Fetching         | CRITICAL | `data-`       | 10    |
-| 4        | Components            | HIGH     | `components-` | 9     |
-| 5        | Environment Variables | HIGH     | `env-`        | 6     |
-| 6        | Styling               | HIGH     | `styling-`    | 9     |
-| 7        | Public Assets         | MEDIUM   | `assets-`     | 5     |
-| 8        | Images                | MEDIUM   | `images-`     | 8     |
-| 9        | Fonts                 | MEDIUM   | `fonts-`      | 6     |
-| 10       | SEO & Metadata        | MEDIUM   | `seo-`        | 9     |
-| 11       | API Routes            | MEDIUM   | `api-`        | 9     |
-| 12       | State Management      | MEDIUM   | `state-`      | 8     |
-| 13       | Testing               | LOW      | `testing-`    | 9     |
-| 14       | Build & Deploy        | LOW      | `build-`      | 7     |
-| 15       | Common Gotchas        | HIGH     | `gotchas-`    | 17    |
+| Priority | Category              | Impact   | Prefix          | Rules |
+| -------- | --------------------- | -------- | --------------- | ----- |
+| 1        | Project Setup         | CRITICAL | `setup-`        | 6     |
+| 2        | Routing               | CRITICAL | `routing-`      | 16    |
+| 3        | Data Fetching         | CRITICAL | `data-`         | 10    |
+| 4        | Components            | HIGH     | `components-`   | 9     |
+| 5        | Environment Variables | HIGH     | `env-`          | 6     |
+| 6        | Styling               | HIGH     | `styling-`      | 9     |
+| 7        | Public Assets         | MEDIUM   | `assets-`       | 5     |
+| 8        | Images                | MEDIUM   | `images-`       | 8     |
+| 9        | Fonts                 | MEDIUM   | `fonts-`        | 6     |
+| 10       | SEO & Metadata        | MEDIUM   | `seo-`          | 9     |
+| 11       | API Routes            | MEDIUM   | `api-`          | 9     |
+| 12       | State Management      | MEDIUM   | `state-`        | 8     |
+| 13       | Integrations          | MEDIUM   | `integrations-` | 1     |
+| 14       | Testing               | LOW      | `testing-`      | 9     |
+| 15       | Build & Deploy        | LOW      | `build-`        | 7     |
+| 16       | Common Gotchas        | HIGH     | `gotchas-`      | 17    |
 
 ## Quick Reference
 
@@ -82,6 +83,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `routing-loading-states` - Add loading.tsx for suspense
 - `routing-error-boundaries` - Add error.tsx for error handling
 - `routing-not-found` - Add not-found.tsx for 404 pages
+- `routing-hash-based` - Handle hash-based routing for client-only apps
 
 ### 3. Data Fetching (CRITICAL)
 
@@ -192,7 +194,11 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `state-server-state` - Minimize client state with RSC
 - `state-persistence` - Handle state persistence
 
-### 13. Testing (LOW)
+### 13. Integrations (MEDIUM)
+
+- `integrations-sentry` - Migrate Sentry error monitoring
+
+### 14. Testing (LOW)
 
 - `testing-jest-config` - Update Jest configuration
 - `testing-react-testing-library` - RTL works the same
@@ -204,7 +210,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `testing-e2e-playwright` - Configure Playwright for Next.js
 - `testing-api-routes` - Test API Route Handlers
 
-### 14. Build & Deployment (LOW)
+### 15. Build & Deployment (LOW)
 
 - `build-scripts` - Update build scripts
 - `build-output` - Understand build output
@@ -214,7 +220,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `build-vercel` - Deploy to Vercel
 - `build-docker` - Configure Docker deployment
 
-### 15. Common Gotchas (HIGH)
+### 16. Common Gotchas (HIGH)
 
 - `gotchas-window-undefined` - Handle window/document in SSR
 - `gotchas-hydration-mismatch` - Fix hydration mismatches
@@ -292,3 +298,55 @@ For best results, migrate in this order:
 8. **SEO** - Migrate to Metadata API
 9. **API Routes** - Create Route Handlers
 10. **Testing** - Update test configuration
+
+## Post-Migration Verification Checklist
+
+After migration, verify the application works correctly:
+
+**Core Functionality:**
+
+- [ ] `npm run dev` starts Next.js dev server without errors
+- [ ] `npm run build` completes successfully
+- [ ] `npm start` runs the production build
+- [ ] Main application renders correctly
+- [ ] All routes are accessible
+
+**Client-Side Features:**
+
+- [ ] localStorage/sessionStorage persistence works
+- [ ] Dark mode or theme toggles work and persist
+- [ ] Client-side interactivity (forms, buttons, modals) works
+- [ ] Browser back/forward navigation works correctly
+
+**Routing (if applicable):**
+
+- [ ] Hash-based routing works (e.g., `#room=abc,key=xyz`)
+- [ ] Query parameters are read correctly
+- [ ] Dynamic routes render with correct params
+- [ ] 404 pages show for invalid routes
+
+**Real-Time Features (if applicable):**
+
+- [ ] WebSocket connections establish successfully
+- [ ] Real-time collaboration or updates work
+- [ ] Reconnection after disconnect works
+
+**Integrations (if applicable):**
+
+- [ ] Error monitoring (Sentry) captures errors
+- [ ] Analytics tracking fires correctly
+- [ ] Third-party auth (OAuth, Firebase) works
+- [ ] File uploads work
+
+**PWA (if applicable):**
+
+- [ ] Service worker registers (production build)
+- [ ] App is installable
+- [ ] Offline functionality works as expected
+
+**Performance:**
+
+- [ ] No hydration mismatch warnings in console
+- [ ] Images load and are optimized
+- [ ] Fonts load without FOUT/FOIT issues
+- [ ] No unexpected console errors or warnings
