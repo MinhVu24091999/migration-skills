@@ -9,7 +9,7 @@ metadata:
 
 # CRA to Next.js Migration Guide
 
-Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 136 rules across 16 categories, prioritized by migration impact. After a successful migration the application should work the same as it did before the migration.
+Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 136 rules across 17 categories, prioritized by migration impact. After a successful migration the application should work the same as it did before the migration.
 
 ## When to Apply
 
@@ -39,21 +39,22 @@ Use the latest version in your package.json with a caret for minor/patch updates
 | Priority | Category              | Impact   | Prefix          | Rules |
 | -------- | --------------------- | -------- | --------------- | ----- |
 | 1        | Project Setup         | CRITICAL | `setup-`        | 6     |
-| 2        | Routing               | CRITICAL | `routing-`      | 16    |
-| 3        | Data Fetching         | CRITICAL | `data-`         | 10    |
-| 4        | Components            | HIGH     | `components-`   | 9     |
-| 5        | Environment Variables | HIGH     | `env-`          | 6     |
-| 6        | Styling               | HIGH     | `styling-`      | 9     |
-| 7        | Public Assets         | MEDIUM   | `assets-`       | 5     |
-| 8        | Images                | MEDIUM   | `images-`       | 8     |
-| 9        | Fonts                 | MEDIUM   | `fonts-`        | 6     |
-| 10       | SEO & Metadata        | MEDIUM   | `seo-`          | 9     |
-| 11       | API Routes            | MEDIUM   | `api-`          | 9     |
-| 12       | State Management      | MEDIUM   | `state-`        | 8     |
-| 13       | Integrations          | MEDIUM   | `integrations-` | 1     |
-| 14       | Testing               | LOW      | `testing-`      | 9     |
-| 15       | Build & Deploy        | LOW      | `build-`        | 7     |
-| 16       | Common Gotchas        | HIGH     | `gotchas-`      | 17    |
+| 2        | Dependencies          | CRITICAL | `deps-`         | 1     |
+| 3        | Routing               | CRITICAL | `routing-`      | 16    |
+| 4        | Data Fetching         | CRITICAL | `data-`         | 10    |
+| 5        | Components            | HIGH     | `components-`   | 9     |
+| 6        | Environment Variables | HIGH     | `env-`          | 6     |
+| 7        | Styling               | HIGH     | `styling-`      | 9     |
+| 8        | Public Assets         | MEDIUM   | `assets-`       | 5     |
+| 9        | Images                | MEDIUM   | `images-`       | 8     |
+| 10       | Fonts                 | MEDIUM   | `fonts-`        | 6     |
+| 11       | SEO & Metadata        | MEDIUM   | `seo-`          | 9     |
+| 12       | API Routes            | MEDIUM   | `api-`          | 9     |
+| 13       | State Management      | MEDIUM   | `state-`        | 8     |
+| 14       | Integrations          | MEDIUM   | `integrations-` | 1     |
+| 15       | Testing               | LOW      | `testing-`      | 9     |
+| 16       | Build & Deploy        | LOW      | `build-`        | 7     |
+| 17       | Common Gotchas        | HIGH     | `gotchas-`      | 17    |
 
 ## Quick Reference
 
@@ -66,7 +67,11 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `setup-eslint` - Update ESLint for Next.js
 - `setup-gitignore` - Update .gitignore for Next.js
 
-### 2. Routing (CRITICAL)
+### 2. Dependencies (CRITICAL)
+
+- `deps-react19-compatibility` - Upgrade dependencies for React 19 compatibility
+
+### 3. Routing (CRITICAL)
 
 - `routing-basic-pages` - Convert components to file-based routes
 - `routing-dynamic-routes` - Use [param] syntax for dynamic segments
@@ -85,7 +90,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `routing-not-found` - Add not-found.tsx for 404 pages
 - `routing-hash-based` - Handle hash-based routing for client-only apps
 
-### 3. Data Fetching (CRITICAL)
+### 4. Data Fetching (CRITICAL)
 
 - `data-useeffect-to-rsc` - Convert useEffect fetches to Server Components
 - `data-useeffect-to-ssr` - Convert useEffect to getServerSideProps
@@ -98,7 +103,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `data-sequential-fetching` - Handle sequential data dependencies
 - `data-caching` - Configure fetch caching behavior
 
-### 4. Components (HIGH)
+### 5. Components (HIGH)
 
 - `components-use-client` - Add 'use client' directive for client components
 - `components-server-default` - Understand server components are default
@@ -110,7 +115,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `components-context-providers` - Handle Context providers properly
 - `components-third-party` - Wrap third-party client components
 
-### 5. Environment Variables (HIGH)
+### 6. Environment Variables (HIGH)
 
 - `env-prefix-change` - Change REACT*APP* to NEXT*PUBLIC*
 - `env-server-only` - Use non-prefixed vars for server-only
@@ -119,7 +124,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `env-build-time` - Understand build-time vs runtime env vars
 - `env-validation` - Validate required environment variables
 
-### 6. Styling (HIGH)
+### 7. Styling (HIGH)
 
 - `styling-global-css` - Move global CSS to app/layout.tsx
 - `styling-css-modules` - CSS Modules work with minor changes
@@ -131,7 +136,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `styling-component-styles` - Import component styles properly
 - `styling-postcss` - Configure PostCSS
 
-### 7. Public Assets (MEDIUM)
+### 8. Public Assets (MEDIUM)
 
 - `assets-public-folder` - Public folder works the same way
 - `assets-static-imports` - Use static imports for assets
@@ -139,7 +144,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `assets-favicon` - Place favicon in app directory
 - `assets-manifest` - Configure web app manifest
 
-### 8. Images (MEDIUM)
+### 9. Images (MEDIUM)
 
 - `images-next-image` - Replace img with next/image
 - `images-required-dimensions` - Provide width and height
@@ -150,7 +155,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `images-loader` - Configure custom image loaders
 - `images-optimization` - Understand automatic optimization
 
-### 9. Fonts (MEDIUM)
+### 10. Fonts (MEDIUM)
 
 - `fonts-next-font` - Use next/font for optimization
 - `fonts-google-fonts` - Load Google Fonts properly
@@ -159,7 +164,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `fonts-font-display` - Configure font-display strategy
 - `fonts-preload` - Understand automatic font preloading
 
-### 10. SEO & Metadata (MEDIUM)
+### 11. SEO & Metadata (MEDIUM)
 
 - `seo-metadata-api` - Use Metadata API instead of react-helmet
 - `seo-dynamic-metadata` - Generate dynamic metadata
@@ -171,7 +176,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `seo-sitemap` - Generate sitemap.xml
 - `seo-head-component` - Migrate from next/head to Metadata
 
-### 11. API Routes (MEDIUM)
+### 12. API Routes (MEDIUM)
 
 - `api-route-handlers` - Create Route Handlers in app/api
 - `api-http-methods` - Export named functions for HTTP methods
@@ -183,7 +188,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `api-cors` - Configure CORS properly
 - `api-rate-limiting` - Implement rate limiting
 
-### 12. State Management (MEDIUM)
+### 13. State Management (MEDIUM)
 
 - `state-context-client` - Context requires 'use client'
 - `state-zustand` - Zustand works with hydration care
@@ -194,11 +199,11 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `state-server-state` - Minimize client state with RSC
 - `state-persistence` - Handle state persistence
 
-### 13. Integrations (MEDIUM)
+### 14. Integrations (MEDIUM)
 
 - `integrations-sentry` - Migrate Sentry error monitoring
 
-### 14. Testing (LOW)
+### 15. Testing (LOW)
 
 - `testing-jest-config` - Update Jest configuration
 - `testing-react-testing-library` - RTL works the same
@@ -210,7 +215,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `testing-e2e-playwright` - Configure Playwright for Next.js
 - `testing-api-routes` - Test API Route Handlers
 
-### 15. Build & Deployment (LOW)
+### 16. Build & Deployment (LOW)
 
 - `build-scripts` - Update build scripts
 - `build-output` - Understand build output
@@ -220,7 +225,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `build-vercel` - Deploy to Vercel
 - `build-docker` - Configure Docker deployment
 
-### 16. Common Gotchas (HIGH)
+### 17. Common Gotchas (HIGH)
 
 - `gotchas-window-undefined` - Handle window/document in SSR
 - `gotchas-hydration-mismatch` - Fix hydration mismatches
