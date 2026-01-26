@@ -100,3 +100,42 @@ export function Counter() {
   return <button onClick={() => dispatch(increment())}>{count}</button>
 }
 ```
+
+## Redux Toolkit v2 Breaking Changes
+
+When upgrading to React 19, you must upgrade to `@reduxjs/toolkit` v2 and `react-redux` v9. RTK v2 removes the object notation for `extraReducers`:
+
+**RTK v1 (no longer works):**
+
+```tsx
+const slice = createSlice({
+  name: 'leads',
+  initialState,
+  extraReducers: {
+    [getLeadsContent.pending]: (state) => { state.isLoading = true },
+    [getLeadsContent.fulfilled]: (state, action) => {
+      state.isLoading = false
+      state.data = action.payload
+    }
+  }
+})
+```
+
+**RTK v2 (builder callback required):**
+
+```tsx
+const slice = createSlice({
+  name: 'leads',
+  initialState,
+  extraReducers: (builder) => {
+    builder
+      .addCase(getLeadsContent.pending, (state) => {
+        state.isLoading = true
+      })
+      .addCase(getLeadsContent.fulfilled, (state, action) => {
+        state.isLoading = false
+        state.data = action.payload
+      })
+  }
+})
+```

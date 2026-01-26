@@ -61,3 +61,46 @@ Next.js `Link` automatically prefetches linked pages in the viewport. Control wi
 ```tsx
 <Link href="/heavy-page" prefetch={false}>No Prefetch</Link>
 ```
+
+## NavLink Replacement Pattern
+
+React Router's `NavLink` with `isActive` callback requires manual implementation using `usePathname`:
+
+**React Router NavLink (before):**
+
+```tsx
+import { NavLink } from 'react-router-dom'
+
+<NavLink
+  to="/dashboard"
+  className={({ isActive }) => isActive ? 'nav-active' : 'nav-link'}
+>
+  Dashboard
+</NavLink>
+```
+
+**Next.js with usePathname (after):**
+
+```tsx
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+export function NavLink({ href, children }) {
+  const pathname = usePathname()
+  const isActive = pathname === href
+
+  return (
+    <Link href={href} className={isActive ? 'nav-active' : 'nav-link'}>
+      {children}
+    </Link>
+  )
+}
+```
+
+For nested route matching (e.g., `/dashboard/settings` should highlight `/dashboard`):
+
+```tsx
+const isActive = pathname === href || pathname.startsWith(`${href}/`)
+```

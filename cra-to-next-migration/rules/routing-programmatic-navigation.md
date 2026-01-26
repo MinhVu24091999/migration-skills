@@ -80,3 +80,36 @@ export default function LoginForm() {
 | `navigate(1)` | `router.forward()` |
 
 **Important:** `useRouter` requires `'use client'` directive since it uses browser APIs.
+
+## Replace useLocation with usePathname
+
+React Router's `useLocation` is replaced by `usePathname` from `next/navigation`:
+
+**React Router (before):**
+
+```tsx
+import { useLocation } from 'react-router-dom'
+
+function Component() {
+  const location = useLocation()
+  console.log(location.pathname)  // '/dashboard'
+  console.log(location.search)    // '?tab=settings'
+  console.log(location.hash)      // '#section'
+}
+```
+
+**Next.js (after):**
+
+```tsx
+'use client'
+
+import { usePathname, useSearchParams } from 'next/navigation'
+
+function Component() {
+  const pathname = usePathname()           // '/dashboard' (direct string)
+  const searchParams = useSearchParams()   // URLSearchParams object
+  const tab = searchParams.get('tab')      // 'settings'
+}
+```
+
+**Key difference:** `usePathname()` returns the path string directly, not an object with a `.pathname` property.

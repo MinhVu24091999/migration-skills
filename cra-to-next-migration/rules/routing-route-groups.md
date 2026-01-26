@@ -71,3 +71,17 @@ export default function AppLayout({ children }) {
 ```
 
 Parentheses `()` in folder names are ignored in the URL path but allow separate layouts.
+
+## Route Groups vs Route Segments
+
+**Critical distinction:** Folders with parentheses create **route groups** (don't affect URL), while regular folders create **route segments** (add to URL):
+
+```
+app/(app)/dashboard/page.tsx  →  /dashboard      (route group - parentheses ignored)
+app/app/dashboard/page.tsx    →  /app/dashboard  (route segment - adds to URL)
+```
+
+Use route groups `(folder)` when you want to:
+- Share layouts between routes without affecting URLs
+- Organize code logically (e.g., `(marketing)`, `(auth)`, `(dashboard)`)
+- Create multiple root layouts for different sections
