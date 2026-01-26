@@ -261,6 +261,12 @@ grep -r "ReactComponent" --include="*.ts" --include="*.tsx" src/
 
 # List all REACT_APP_ environment variables
 grep -roh "REACT_APP_[A-Z_]*" --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" src/ | sort -u
+
+# Check for Redux extraReducers using object notation (must convert to builder pattern for RTK v2)
+grep -r "extraReducers:" --include="*.js" --include="*.jsx" --include="*.ts" --include="*.tsx" src/
+
+# Check for /app/ paths that need updating if using (app) route group
+grep -rE "(href|to|push|replace|redirect).*['\"]\/app\/" --include="*.js" --include="*.jsx" --include="*.ts" --include="*.tsx" src/
 ```
 
 **Scan Results to Rule Mapping:**
@@ -271,6 +277,8 @@ grep -roh "REACT_APP_[A-Z_]*" --include="*.ts" --include="*.tsx" --include="*.js
 | `:export` in SCSS files         | `gotchas-turbopack`                                    |
 | `ReactComponent` SVG imports    | `assets-static-imports`                                |
 | `REACT_APP_` variables found    | `env-prefix-change`                                    |
+| `extraReducers:` found          | `state-redux` (RTK v2 builder callback required)       |
+| `/app/` paths in navigation     | `routing-route-groups` (update paths for route groups) |
 
 ## How to Use
 

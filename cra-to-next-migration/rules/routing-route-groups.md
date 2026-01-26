@@ -85,3 +85,49 @@ Use route groups `(folder)` when you want to:
 - Share layouts between routes without affecting URLs
 - Organize code logically (e.g., `(marketing)`, `(auth)`, `(dashboard)`)
 - Create multiple root layouts for different sections
+
+## Update All Hardcoded Paths When Using Route Groups
+
+**When migrating CRA routes like `/app/dashboard` to a route group structure like `(app)/dashboard/`, you must update ALL hardcoded path references.** The old paths will return 404 errors because route group folder names are not part of the URL.
+
+**Common symptom:** After login, the app redirects to `/app/welcome` which returns 404.
+
+**Before (broken - path doesn't exist):**
+
+```tsx
+// src/app/page.tsx
+useEffect(() => {
+  if (isAuthenticated) {
+    router.replace('/app/welcome')  // 404 - (app) is a route group, not a URL segment
+  }
+}, [])
+```
+
+**After (fixed - correct path):**
+
+```tsx
+// src/app/page.tsx
+useEffect(() => {
+  if (isAuthenticated) {
+    router.replace('/welcome')  // Correct - matches (app)/welcome/page.tsx
+  }
+}, [])
+```
+
+**Files to check when using route groups:**
+
+Update ALL of the following to remove the old path prefix:
+- Root page redirects (`app/page.tsx`)
+- Login/logout redirect handlers
+- Sidebar and header navigation links
+- Any `Link` component `href` props
+- Any `router.push()` or `router.replace()` calls
+- Protected route redirect logic
+
+**Detection script:**
+
+```bash
+# Find hardcoded /app/ paths that need updating when using (app) route group
+grep -rE "(href|to|push|replace|redirect|location\.href).*['\"]\/app\/" \
+  --include="*.js" --include="*.jsx" --include="*.ts" --include="*.tsx" src/
+```
