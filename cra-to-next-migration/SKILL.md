@@ -9,7 +9,7 @@ metadata:
 
 # CRA to Next.js Migration Guide
 
-Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 136 rules across 17 categories, prioritized by migration impact. After a successful migration the application should work the same as it did before the migration.
+Comprehensive migration guide for converting Create React App projects to Next.js, covering routing, data fetching, components, styling, and deployment. Contains 148 rules across 17 categories, prioritized by migration impact. After a successful migration the application should work the same as it did before the migration.
 
 ## When to Apply
 
@@ -40,11 +40,11 @@ Use the latest version in your package.json with a caret for minor/patch updates
 | -------- | --------------------- | -------- | --------------- | ----- |
 | 1        | Project Setup         | CRITICAL | `setup-`        | 6     |
 | 2        | Dependencies          | CRITICAL | `deps-`         | 1     |
-| 3        | Routing               | CRITICAL | `routing-`      | 16    |
-| 4        | Data Fetching         | CRITICAL | `data-`         | 10    |
+| 3        | Routing               | CRITICAL | `routing-`      | 17    |
+| 4        | Data Fetching         | CRITICAL | `data-`         | 11    |
 | 5        | Components            | HIGH     | `components-`   | 9     |
 | 6        | Environment Variables | HIGH     | `env-`          | 6     |
-| 7        | Styling               | HIGH     | `styling-`      | 9     |
+| 7        | Styling               | HIGH     | `styling-`      | 12    |
 | 8        | Public Assets         | MEDIUM   | `assets-`       | 5     |
 | 9        | Images                | MEDIUM   | `images-`       | 8     |
 | 10       | Fonts                 | MEDIUM   | `fonts-`        | 6     |
@@ -54,7 +54,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 | 14       | Integrations          | MEDIUM   | `integrations-` | 1     |
 | 15       | Testing               | LOW      | `testing-`      | 9     |
 | 16       | Build & Deploy        | LOW      | `build-`        | 7     |
-| 17       | Common Gotchas        | HIGH     | `gotchas-`      | 17    |
+| 17       | Common Gotchas        | HIGH     | `gotchas-`      | 24    |
 
 ## Quick Reference
 
@@ -89,6 +89,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `routing-error-boundaries` - Add error.tsx for error handling
 - `routing-not-found` - Add not-found.tsx for 404 pages
 - `routing-hash-based` - Handle hash-based routing for client-only apps
+- `routing-protected-routes` - Implement protected route patterns
 
 ### 4. Data Fetching (CRITICAL)
 
@@ -102,6 +103,7 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `data-parallel-fetching` - Fetch data in parallel on server
 - `data-sequential-fetching` - Handle sequential data dependencies
 - `data-caching` - Configure fetch caching behavior
+- `data-client-library-init` - Initialize client-only libraries in useEffect
 
 ### 5. Components (HIGH)
 
@@ -135,6 +137,9 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `styling-emotion` - Configure Emotion for SSR
 - `styling-component-styles` - Import component styles properly
 - `styling-postcss` - Configure PostCSS
+- `styling-scss-global-syntax` - Use :global only in CSS Modules
+- `styling-css-import-order` - Control CSS import order in layouts
+- `styling-dark-mode-hydration` - Handle dark mode without hydration mismatch
 
 ### 8. Public Assets (MEDIUM)
 
@@ -244,6 +249,13 @@ Use the latest version in your package.json with a caret for minor/patch updates
 - `gotchas-react19-class-components` - Fix React 19 class component this binding
 - `gotchas-react19-ref-prop` - Handle React 19 ref prop changes
 - `gotchas-websocket-optional-deps` - Handle WebSocket native dependency bundling
+- `gotchas-auth-race-conditions` - Guard against auth/API race conditions
+- `gotchas-auth-state-gating` - Wait for auth state before checking roles
+- `gotchas-configuration-idempotency` - Ensure configuration idempotency with useRef
+- `gotchas-hydration-nested-interactive` - Avoid nested interactive elements
+- `gotchas-router-push-timing` - Never call router.push during render
+- `gotchas-infinite-rerender` - Prevent infinite re-render loops
+- `gotchas-provider-hierarchy` - Configure provider hierarchy correctly
 
 ## Pre-Migration Checklist
 

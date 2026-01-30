@@ -96,6 +96,34 @@ $secondary: #6c757d;
 // No :export needed - colors defined in TS
 ```
 
+**Problem: TurboPack tree-shaking breaks some packages**
+
+TurboPack can incorrectly tree-shake internal package code, causing runtime errors for libraries like antd or @ant-design/icons.
+
+**Symptom:**
+
+```
+ReferenceError: _closableObj_closeIcon is not defined
+```
+
+**Solution: Add to transpilePackages**
+
+```typescript
+// next.config.ts
+const nextConfig = {
+  transpilePackages: ['antd', '@ant-design/icons'], // Add problematic packages
+
+  experimental: {
+    optimizePackageImports: [
+      // Remove packages that break with optimization
+      // 'antd', // Don't include here if in transpilePackages
+    ],
+  },
+};
+
+export default nextConfig;
+```
+
 **Other Turbopack incompatibilities:**
 
 - Custom webpack loaders may not work
